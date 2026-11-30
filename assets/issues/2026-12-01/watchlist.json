@@ -1,0 +1,1176 @@
+{
+ "schema": "signaletter.watchlist/v1",
+ "date": "2026-12-01",
+ "generated_by": "scripts/build_watchlist_json.py",
+ "retrieved_at_utc": "2026-11-30T21:36Z",
+ "disclaimer": "Information only, not financial advice. Prices delayed and unofficial.",
+ "editions": {
+  "morning": {
+   "cutoff_local": "2026-12-01T07:30:00+11:00",
+   "session_date": "2026-11-30",
+   "announcement_window_local": [
+    "2026-11-30T00:00:00+11:00",
+    "2026-12-01T07:30:00+11:00"
+   ],
+   "items": {
+    "A2M": {
+     "ticker": "A2M",
+     "name": "THE A2 Milk Company",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 5.91,
+      "display_value": "5.91",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 5.97,
+      "change_pct": -1.01,
+      "display_change": "−1.0%",
+      "provider": "Yahoo Finance (A2M.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/A2M.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Fell 1.0% to A$5.91 on Monday. ASX announcements: “Notification regarding unquoted securities - A2M”, 30 Nov 9:22am AEDT; “Change of Director's Interest Notice”, 30 Nov 10:12am AEDT; “Becoming a substantial holder”, 30 Nov 11:43am AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (A2M)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.a2m",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Fell 1.0% to A$5.91 on Monday. ASX announcements: “Notification regarding unquoted securities - A2M”, 30 Nov 9:22am AEDT; “Change of Director's Interest Notice”, 30 Nov 10:12am AEDT; “Becoming a substantial holder”, 30 Nov 11:43am AEDT.",
+     "insight": "Monday close: a2 Milk fell 1.0% to A$5.91. Its only filing was a notice that UBS Group became a substantial holder with 5.36% on 25 November; there was no price-sensitive news. Consumer staples slipped 0.1% while the ASX 200 rose 1.1%.",
+     "insight_sources": [
+      {
+       "label": "ASX: a2 Milk, UBS becoming a substantial holder",
+       "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03168533-2A1713748?access_token=83ff96335c2d45a094df02a206a39ff4"
+      },
+      {
+       "label": "ASX data, consumer staples sector (XSJ)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XSJ/header"
+      },
+      {
+       "label": "ASX data, S&P/ASX 200 (XJO)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XJO/header"
+      }
+     ]
+    },
+    "AIA": {
+     "ticker": "AIA",
+     "name": "Auckland International Airport",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 7.55,
+      "display_value": "7.55",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 7.5,
+      "change_pct": 0.67,
+      "display_change": "+0.7%",
+      "provider": "Yahoo Finance (AIA.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/AIA.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 0.7% to A$7.55 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (AIA)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.aia",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 0.7% to A$7.55 on Monday. No new ASX announcement.",
+     "insight": "Monday close: Auckland Airport rose 0.7% to A$7.55 with no new announcement; its last filing, on 25 November, acknowledged a Commerce Commission cost-of-capital decision. The S&P/NZX 50 was up about 0.3% on the day, and the ASX 200 rose 1.1%.",
+     "insight_sources": [
+      {
+       "label": "ASX announcements (AIA)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/AIA/announcements"
+      },
+      {
+       "label": "Yahoo Finance: S&P/NZX 50 (^NZ50)",
+       "url": "https://finance.yahoo.com/quote/%5ENZ50/"
+      },
+      {
+       "label": "ASX data, S&P/ASX 200 (XJO)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XJO/header"
+      }
+     ]
+    },
+    "ALL": {
+     "ticker": "ALL",
+     "name": "Aristocrat Leisure",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 65.84,
+      "display_value": "65.84",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 65.34,
+      "change_pct": 0.77,
+      "display_change": "+0.8%",
+      "provider": "Yahoo Finance (ALL.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/ALL.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 0.8% to A$65.84 on Monday. ASX announcements: “Notification regarding unquoted securities - ALL”, 30 Nov 2:15pm AEDT; “Notification of cessation of securities - ALL”, 30 Nov 2:17pm AEDT; “Change of Director's Interest Notice - T Croker”, 30 Nov 2:27pm AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (ALL)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.all",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 0.8% to A$65.84 on Monday. ASX announcements: “Notification regarding unquoted securities - ALL”, 30 Nov 2:15pm AEDT; “Notification of cessation of securities - ALL”, 30 Nov 2:17pm AEDT; “Change of Director's Interest Notice - T Croker”, 30 Nov 2:27pm AEDT."
+    },
+    "AMC": {
+     "ticker": "AMC",
+     "name": "Amcor PLC",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 68.69,
+      "display_value": "68.69",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 68.02,
+      "change_pct": 0.99,
+      "display_change": "+1.0%",
+      "provider": "Yahoo Finance (AMC.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/AMC.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 1.0% to A$68.69 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (AMC)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.amc",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 1.0% to A$68.69 on Monday. No new ASX announcement.",
+     "insight": "Monday close: Amcor rose 1.0% to A$68.69 with no new ASX announcement. The materials sector rose 2.0% and the ASX 200 1.1%, after Friday's gains on Wall Street.",
+     "insight_sources": [
+      {
+       "label": "ASX announcements (AMC)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/AMC/announcements"
+      },
+      {
+       "label": "ASX data, materials sector (XMJ)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XMJ/header"
+      },
+      {
+       "label": "ASX data, S&P/ASX 200 (XJO)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XJO/header"
+      }
+     ]
+    },
+    "ANZ": {
+     "ticker": "ANZ",
+     "name": "ANZ Group Holdings",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 39.4,
+      "display_value": "39.40",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 38.98,
+      "change_pct": 1.08,
+      "display_change": "+1.1%",
+      "provider": "Yahoo Finance (ANZ.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/ANZ.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 1.1% to A$39.40 on Monday. ASX announcement: “Change of Director's Interest Notice”, 30 Nov 11:24am AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (ANZ)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.anz",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 1.1% to A$39.40 on Monday. ASX announcement: “Change of Director's Interest Notice”, 30 Nov 11:24am AEDT."
+    },
+    "BHP": {
+     "ticker": "BHP",
+     "name": "BHP Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 55.68,
+      "display_value": "55.68",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 55.06,
+      "change_pct": 1.13,
+      "display_change": "+1.1%",
+      "provider": "Yahoo Finance (BHP.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/BHP.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 1.1% to A$55.68 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (BHP)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.bhp",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 1.1% to A$55.68 on Monday. No new ASX announcement."
+    },
+    "BXB": {
+     "ticker": "BXB",
+     "name": "Brambles",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 22.53,
+      "display_value": "22.53",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 22.53,
+      "change_pct": 0.0,
+      "display_change": "±0.0%",
+      "provider": "Yahoo Finance (BXB.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/BXB.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Little changed at A$22.53 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (BXB)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.bxb",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Little changed at A$22.53 on Monday. No new ASX announcement."
+    },
+    "CBA": {
+     "ticker": "CBA",
+     "name": "Commonwealth Bank of Australia",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 170.2,
+      "display_value": "170.20",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 169.29,
+      "change_pct": 0.54,
+      "display_change": "+0.5%",
+      "provider": "Yahoo Finance (CBA.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/CBA.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 0.5% to A$170.20 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (CBA)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.cba",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 0.5% to A$170.20 on Monday. No new ASX announcement."
+    },
+    "COL": {
+     "ticker": "COL",
+     "name": "Coles Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 21.83,
+      "display_value": "21.83",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 21.91,
+      "change_pct": -0.37,
+      "display_change": "−0.4%",
+      "provider": "Yahoo Finance (COL.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/COL.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Fell 0.4% to A$21.83 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (COL)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.col",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Fell 0.4% to A$21.83 on Monday. No new ASX announcement."
+    },
+    "CSL": {
+     "ticker": "CSL",
+     "name": "CSL",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 207.740005,
+      "display_value": "207.74",
+      "change_pct": 0.42,
+      "display_change": "+0.4%",
+      "provider": "Yahoo Finance (CSL.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/CSL.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "post snapshot"
+     },
+     "note": "No new verified news; latest filing is a daily buy-back notice. Dashboard: A$207.74 (+0.4%) on Monday.",
+     "sources": [
+      {
+       "label": "ASX announcements (CSL)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/CSL/announcements",
+       "claim_type": "official_statement",
+       "date": "1 Dec 2026"
+      }
+     ],
+     "reviewed": true,
+     "price_note": "Rose 0.4% to A$207.74 on Monday. ASX announcement: “Update - Notification of buy-back - CSL”, 30 Nov 8:21am AEDT."
+    },
+    "EVN": {
+     "ticker": "EVN",
+     "name": "Evolution Mining",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 12.13,
+      "display_value": "12.13",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 11.83,
+      "change_pct": 2.54,
+      "display_change": "+2.5%",
+      "provider": "Yahoo Finance (EVN.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/EVN.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 2.5% to A$12.13 on Monday. ASX announcements: “Application for quotation of securities - EVN”, 30 Nov 9:23am AEDT; “Notification regarding unquoted securities - EVN”, 30 Nov 9:28am AEDT; “Notification regarding unquoted securities - EVN”, 30 Nov 9:57am AEDT and 1 more.",
+     "sources": [
+      {
+       "label": "ASX announcements (EVN)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.evn",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 2.5% to A$12.13 on Monday. ASX announcements: “Application for quotation of securities - EVN”, 30 Nov 9:23am AEDT; “Notification regarding unquoted securities - EVN”, 30 Nov 9:28am AEDT; “Notification regarding unquoted securities - EVN”, 30 Nov 9:57am AEDT and 1 more."
+    },
+    "FLT": {
+     "ticker": "FLT",
+     "name": "Flight Centre Travel Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 10.57,
+      "display_value": "10.57",
+      "change_pct": -0.56,
+      "display_change": "−0.6%",
+      "provider": "Yahoo Finance (FLT.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/FLT.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "post snapshot"
+     },
+     "note": "Citigroup became a substantial holder with 5.03% on 26 November, filed after Monday's close; the notice lists securities-lending interests. No new filing on the cyber incident disclosed on 26 November. Dashboard: A$10.57 (−0.6%) on Monday.",
+     "sources": [
+      {
+       "label": "ASX: FLT, Citigroup becoming a substantial holder",
+       "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03168981-2A1713964?access_token=83ff96335c2d45a094df02a206a39ff4",
+       "claim_type": "official_statement",
+       "date": "30 Nov 2026"
+      },
+      {
+       "label": "ASX announcements (FLT)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/FLT/announcements",
+       "claim_type": "official_statement",
+       "date": "1 Dec 2026"
+      }
+     ],
+     "reviewed": true,
+     "next_catalyst": "Further updates on the cyber incident.",
+     "price_note": "Fell 0.6% to A$10.57 on Monday. ASX announcement: “Becoming a substantial holder”, 30 Nov 7:15pm AEDT."
+    },
+    "FMG": {
+     "ticker": "FMG",
+     "name": "Fortescue",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 14.27,
+      "display_value": "14.27",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 14.11,
+      "change_pct": 1.13,
+      "display_change": "+1.1%",
+      "provider": "Yahoo Finance (FMG.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/FMG.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 1.1% to A$14.27 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (FMG)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.fmg",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 1.1% to A$14.27 on Monday. No new ASX announcement."
+    },
+    "GMG": {
+     "ticker": "GMG",
+     "name": "Goodman Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 28.01,
+      "display_value": "28.01",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 28.31,
+      "change_pct": -1.06,
+      "display_change": "−1.1%",
+      "provider": "Yahoo Finance (GMG.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/GMG.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Fell 1.1% to A$28.01 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (GMG)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.gmg",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Fell 1.1% to A$28.01 on Monday. No new ASX announcement."
+    },
+    "IEL": {
+     "ticker": "IEL",
+     "name": "IDP Education",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 2.76,
+      "display_value": "2.76",
+      "change_pct": -1.78,
+      "display_change": "−1.8%",
+      "provider": "Yahoo Finance (IEL.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/IEL.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "post snapshot"
+     },
+     "note": "State Street ceased to be a substantial holder on 26 November (filed Monday evening). No other new verified news. Dashboard: A$2.76 (−1.8%) on Monday.",
+     "sources": [
+      {
+       "label": "ASX: IEL, State Street ceasing to be a substantial holder",
+       "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03168969-3A707887?access_token=83ff96335c2d45a094df02a206a39ff4",
+       "claim_type": "official_statement",
+       "date": "30 Nov 2026"
+      },
+      {
+       "label": "ASX announcements (IEL)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/IEL/announcements",
+       "claim_type": "official_statement",
+       "date": "1 Dec 2026"
+      }
+     ],
+     "reviewed": true,
+     "price_note": "Fell 1.8% to A$2.76 on Monday. ASX announcement: “Ceasing to be a substantial holder”, 30 Nov 7:00pm AEDT."
+    },
+    "IPH": {
+     "ticker": "IPH",
+     "name": "IPH",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 3.2,
+      "display_value": "3.20",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 3.23,
+      "change_pct": -0.93,
+      "display_change": "−0.9%",
+      "provider": "Yahoo Finance (IPH.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/IPH.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Fell 0.9% to A$3.20 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (IPH)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.iph",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Fell 0.9% to A$3.20 on Monday. No new ASX announcement.",
+     "insight": "Monday close: IPH fell 0.9% to A$3.20 with no new announcement since its 17 November AGM and trading update. Industrials rose 1.1% and the ASX 200 1.1%.",
+     "insight_sources": [
+      {
+       "label": "ASX announcements (IPH)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/IPH/announcements"
+      },
+      {
+       "label": "ASX data, industrials sector (XNJ)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XNJ/header"
+      },
+      {
+       "label": "ASX data, S&P/ASX 200 (XJO)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XJO/header"
+      }
+     ]
+    },
+    "MQG": {
+     "ticker": "MQG",
+     "name": "Macquarie Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 238.78,
+      "display_value": "238.78",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 230.77,
+      "change_pct": 3.47,
+      "display_change": "+3.5%",
+      "provider": "Yahoo Finance (MQG.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/MQG.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 3.5% to A$238.78 on Monday. ASX announcements: “Update - Dividend/Distribution - MQG”, 30 Nov 10:20am AEDT; “Ceasing to be a substantial holder from MQG”, 30 Nov 5:02pm AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (MQG)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.mqg",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 3.5% to A$238.78 on Monday. ASX announcements: “Update - Dividend/Distribution - MQG”, 30 Nov 10:20am AEDT; “Ceasing to be a substantial holder from MQG”, 30 Nov 5:02pm AEDT."
+    },
+    "NAB": {
+     "ticker": "NAB",
+     "name": "National Australia Bank",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 36.93,
+      "display_value": "36.93",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 36.33,
+      "change_pct": 1.65,
+      "display_change": "+1.7%",
+      "provider": "Yahoo Finance (NAB.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/NAB.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 1.7% to A$36.93 on Monday. ASX announcement: “NAB AI@NAB briefing”, 30 Nov 8:22am AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (NAB)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.nab",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 1.7% to A$36.93 on Monday. ASX announcement: “NAB AI@NAB briefing”, 30 Nov 8:22am AEDT."
+    },
+    "NST": {
+     "ticker": "NST",
+     "name": "Northern Star Resources",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 24.55,
+      "display_value": "24.55",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 23.67,
+      "change_pct": 3.72,
+      "display_change": "+3.7%",
+      "provider": "Yahoo Finance (NST.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/NST.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 3.7% to A$24.55 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (NST)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.nst",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 3.7% to A$24.55 on Monday. No new ASX announcement."
+    },
+    "NXT": {
+     "ticker": "NXT",
+     "name": "Nextdc",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 9.78,
+      "display_value": "9.78",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 9.56,
+      "change_pct": 2.3,
+      "display_change": "+2.3%",
+      "provider": "Yahoo Finance (NXT.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/NXT.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 2.3% to A$9.78 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (NXT)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.nxt",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 2.3% to A$9.78 on Monday. No new ASX announcement."
+    },
+    "PME": {
+     "ticker": "PME",
+     "name": "PRO Medicus",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 208.25,
+      "display_value": "208.25",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 205.0,
+      "change_pct": 1.59,
+      "display_change": "+1.6%",
+      "provider": "Yahoo Finance (PME.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/PME.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 1.6% to A$208.25 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (PME)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.pme",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 1.6% to A$208.25 on Monday. No new ASX announcement."
+    },
+    "QBE": {
+     "ticker": "QBE",
+     "name": "QBE Insurance Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 27.6,
+      "display_value": "27.60",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 26.64,
+      "change_pct": 3.6,
+      "display_change": "+3.6%",
+      "provider": "Yahoo Finance (QBE.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/QBE.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 3.6% to A$27.60 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (QBE)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.qbe",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 3.6% to A$27.60 on Monday. No new ASX announcement."
+    },
+    "REA": {
+     "ticker": "REA",
+     "name": "REA Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 162.64,
+      "display_value": "162.64",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 161.85,
+      "change_pct": 0.49,
+      "display_change": "+0.5%",
+      "provider": "Yahoo Finance (REA.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/REA.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 0.5% to A$162.64 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (REA)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.rea",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 0.5% to A$162.64 on Monday. No new ASX announcement."
+    },
+    "RIO": {
+     "ticker": "RIO",
+     "name": "RIO Tinto",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 145.59,
+      "display_value": "145.59",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 141.88,
+      "change_pct": 2.61,
+      "display_change": "+2.6%",
+      "provider": "Yahoo Finance (RIO.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/RIO.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 2.6% to A$145.59 on Monday. ASX announcement: “Becoming a substantial holder”, 30 Nov 8:13am AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (RIO)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.rio",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 2.6% to A$145.59 on Monday. ASX announcement: “Becoming a substantial holder”, 30 Nov 8:13am AEDT."
+    },
+    "SPK": {
+     "ticker": "SPK",
+     "name": "Spark NEW Zealand",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 1.71,
+      "display_value": "1.71",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 1.71,
+      "change_pct": 0.0,
+      "display_change": "±0.0%",
+      "provider": "Yahoo Finance (SPK.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/SPK.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Little changed at A$1.71 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (SPK)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.spk",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Little changed at A$1.71 on Monday. No new ASX announcement.",
+     "insight": "Monday close: Spark New Zealand closed unchanged at A$1.71 with no new announcement. Telecommunications slipped 0.1%, while the S&P/NZX 50 was up about 0.3%.",
+     "insight_sources": [
+      {
+       "label": "ASX announcements (SPK)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/SPK/announcements"
+      },
+      {
+       "label": "ASX data, telecommunications sector (XTJ)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XTJ/header"
+      },
+      {
+       "label": "Yahoo Finance: S&P/NZX 50 (^NZ50)",
+       "url": "https://finance.yahoo.com/quote/%5ENZ50/"
+      }
+     ]
+    },
+    "STO": {
+     "ticker": "STO",
+     "name": "Santos",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 8.65,
+      "display_value": "8.65",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 8.72,
+      "change_pct": -0.8,
+      "display_change": "−0.8%",
+      "provider": "Yahoo Finance (STO.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/STO.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Fell 0.8% to A$8.65 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (STO)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.sto",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Fell 0.8% to A$8.65 on Monday. No new ASX announcement."
+    },
+    "SUN": {
+     "ticker": "SUN",
+     "name": "Suncorp Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 21.08,
+      "display_value": "21.08",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 20.58,
+      "change_pct": 2.43,
+      "display_change": "+2.4%",
+      "provider": "Yahoo Finance (SUN.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/SUN.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 2.4% to A$21.08 on Monday. ASX announcement: “Update - Notification of buy-back - SUN”, 30 Nov 8:03am AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (SUN)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.sun",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 2.4% to A$21.08 on Monday. ASX announcement: “Update - Notification of buy-back - SUN”, 30 Nov 8:03am AEDT.",
+     "insight": "Monday close: Suncorp rose 2.4% to A$21.08. Its only filing was a daily buy-back update. Financials rose 1.3% as banks and Macquarie gained, and the ASX 200 rose 1.1%.",
+     "insight_sources": [
+      {
+       "label": "ASX announcements (SUN)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/SUN/announcements"
+      },
+      {
+       "label": "ASX data, financials sector (XFJ)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XFJ/header"
+      },
+      {
+       "label": "ASX data, S&P/ASX 200 (XJO)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XJO/header"
+      }
+     ]
+    },
+    "TCL": {
+     "ticker": "TCL",
+     "name": "Transurban Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 15.36,
+      "display_value": "15.36",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 15.18,
+      "change_pct": 1.19,
+      "display_change": "+1.2%",
+      "provider": "Yahoo Finance (TCL.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/TCL.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 1.2% to A$15.36 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (TCL)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.tcl",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 1.2% to A$15.36 on Monday. No new ASX announcement."
+    },
+    "TLS": {
+     "ticker": "TLS",
+     "name": "Telstra Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 5.19,
+      "display_value": "5.19",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 5.2,
+      "change_pct": -0.19,
+      "display_change": "−0.2%",
+      "provider": "Yahoo Finance (TLS.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/TLS.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Fell 0.2% to A$5.19 on Monday. ASX announcement: “Update - Notification of buy-back - TLS”, 30 Nov 4:49pm AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (TLS)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.tls",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Fell 0.2% to A$5.19 on Monday. ASX announcement: “Update - Notification of buy-back - TLS”, 30 Nov 4:49pm AEDT."
+    },
+    "WBC": {
+     "ticker": "WBC",
+     "name": "Westpac Banking Corporation",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 36.11,
+      "display_value": "36.11",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 35.74,
+      "change_pct": 1.04,
+      "display_change": "+1.0%",
+      "provider": "Yahoo Finance (WBC.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/WBC.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 1.0% to A$36.11 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (WBC)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.wbc",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 1.0% to A$36.11 on Monday. No new ASX announcement."
+    },
+    "WDS": {
+     "ticker": "WDS",
+     "name": "Woodside Energy Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 31.53,
+      "display_value": "31.53",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 31.34,
+      "change_pct": 0.61,
+      "display_change": "+0.6%",
+      "provider": "Yahoo Finance (WDS.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/WDS.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 0.6% to A$31.53 on Monday. ASX announcement: “Woodside Completes NWS Asset Swap Transaction”, 30 Nov 12:52pm AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (WDS)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.wds",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 0.6% to A$31.53 on Monday. ASX announcement: “Woodside Completes NWS Asset Swap Transaction”, 30 Nov 12:52pm AEDT."
+    },
+    "WEB": {
+     "ticker": "WEB",
+     "name": "Webbeds Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 2.68,
+      "display_value": "2.68",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 2.64,
+      "change_pct": 1.52,
+      "display_change": "+1.5%",
+      "provider": "Yahoo Finance (WEB.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/WEB.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 1.5% to A$2.68 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (WEB)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.web",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 1.5% to A$2.68 on Monday. No new ASX announcement.",
+     "insight": "Monday close: WebBeds rose 1.5% to A$2.68 with no new announcement today; its latest filings were substantial-holder notices on 25 and 27 November. Consumer discretionary rose 0.4% and the ASX 200 1.1%.",
+     "insight_sources": [
+      {
+       "label": "ASX announcements (WEB)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/WEB/announcements"
+      },
+      {
+       "label": "ASX data, consumer discretionary sector (XDJ)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XDJ/header"
+      },
+      {
+       "label": "ASX data, S&P/ASX 200 (XJO)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XJO/header"
+      }
+     ]
+    },
+    "WES": {
+     "ticker": "WES",
+     "name": "Wesfarmers",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 78.65,
+      "display_value": "78.65",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 78.12,
+      "change_pct": 0.68,
+      "display_change": "+0.7%",
+      "provider": "Yahoo Finance (WES.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/WES.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 0.7% to A$78.65 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (WES)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.wes",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 0.7% to A$78.65 on Monday. No new ASX announcement."
+    },
+    "WOW": {
+     "ticker": "WOW",
+     "name": "Woolworths Group",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 41.82,
+      "display_value": "41.82",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 41.73,
+      "change_pct": 0.22,
+      "display_change": "+0.2%",
+      "provider": "Yahoo Finance (WOW.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/WOW.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 0.2% to A$41.82 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (WOW)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.wow",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 0.2% to A$41.82 on Monday. No new ASX announcement."
+    },
+    "WTC": {
+     "ticker": "WTC",
+     "name": "Wisetech Global",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 58.0,
+      "display_value": "58.00",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 53.87,
+      "change_pct": 7.67,
+      "display_change": "+7.7%",
+      "provider": "Yahoo Finance (WTC.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/WTC.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Rose 7.7% to A$58.00 on Monday. No new ASX announcement.",
+     "sources": [
+      {
+       "label": "ASX announcements (WTC)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.wtc",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Rose 7.7% to A$58.00 on Monday. No new ASX announcement."
+    },
+    "XRO": {
+     "ticker": "XRO",
+     "name": "Xero",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 75.01,
+      "display_value": "75.01",
+      "comparison_date": "2026-11-27",
+      "comparison_value": 75.0,
+      "change_pct": 0.01,
+      "display_change": "±0.0%",
+      "provider": "Yahoo Finance (XRO.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/XRO.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "yahoo chart api"
+     },
+     "note": "Little changed at A$75.01 on Monday. ASX announcement: “Notification regarding unquoted securities - XRO”, 30 Nov 11:11am AEDT.",
+     "sources": [
+      {
+       "label": "ASX announcements (XRO)",
+       "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.xro",
+       "claim_type": "official_statement"
+      }
+     ],
+     "reviewed": false,
+     "price_note": "Little changed at A$75.01 on Monday. ASX announcement: “Notification regarding unquoted securities - XRO”, 30 Nov 11:11am AEDT."
+    },
+    "ZIP": {
+     "ticker": "ZIP",
+     "name": "ZIP Co",
+     "price": {
+      "status": "ok",
+      "session_date": "2026-11-30",
+      "value": 9.24,
+      "display_value": "9.240",
+      "change_pct": 1.43,
+      "display_change": "+1.4%",
+      "provider": "Yahoo Finance (ZIP.AX)",
+      "provider_url": "https://finance.yahoo.com/quote/ZIP.AX/",
+      "licence_note": "Yahoo Finance chart data: delayed, unofficial; Yahoo terms restrict redistribution. Shown as a cited single quote only.",
+      "from": "post snapshot"
+     },
+     "note": "No new verified news. No price-sensitive filings since the share consolidation; latest are routine buy-back and director notices. Dashboard: A$9.240 (+1.4%) on Monday, trading under the deferred-settlement code ZIPDC.",
+     "sources": [
+      {
+       "label": "ASX announcements (ZIPDC)",
+       "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/ZIPDC/announcements",
+       "claim_type": "official_statement",
+       "date": "1 Dec 2026"
+      },
+      {
+       "label": "Zip Co: update on share consolidation and ASX codes (19 Nov 2026)",
+       "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03163819-2A1711551",
+       "claim_type": "official_statement",
+       "date": "19 Nov 2026"
+      }
+     ],
+     "reviewed": true,
+     "next_catalyst": "Normal trading under the ZIP code is expected to resume on Wednesday 2 December.",
+     "price_note": "Rose 1.4% to A$9.240 on Monday. ASX announcements not in our data."
+    }
+   }
+  }
+ }
+}
