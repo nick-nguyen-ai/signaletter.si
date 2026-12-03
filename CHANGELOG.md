@@ -9,6 +9,9 @@ Entry shape: what changed and why, key files, PR link.
 
 ## [Unreleased]
 
+### Fixed (2026-12-03) — Brent chart stuck since 24 Nov
+- FRED's CDN stalls requests whose User-Agent contains "Mozilla" or the custom `signaletter.si-charts` token, so every daily Brent refresh timed out and `_data/brent.csv` stopped at 24 Nov. `fetch_fred` now sends urllib's default User-Agent (gold/Yahoo unchanged). Backfilled Brent through 1 Dec. Files: `scripts/update_charts.py`, `_data/brent.csv`.
+
 ### Added (2026-11-27) — daily long-run chart CSV updater
 - New `scripts/update_charts.py` fetches settled daily closes for Brent (FRED `DCOILBRENTEU`) and Gold (Yahoo `GC=F`) and merges them into `_data/brent.csv` / `_data/gold.csv` (idempotent; skips missing/`.` values and Yahoo's in-progress same-day bar). Daily publish should run `python3 scripts/update_charts.py`. Backfilled both CSVs through the latest settled observations. Path gate already allows `_data/*.csv` on `cursor/issue-*` PRs; tests now cover chart CSV updates explicitly. Files: `scripts/update_charts.py`, `scripts/tests/test_update_charts.py`, `scripts/tests/test_check_pr_paths.py`, `_data/brent.csv`, `_data/gold.csv`, `scripts/README.md`, `ARCHITECTURE.md`, `.github/workflows/ci.yml`.
 

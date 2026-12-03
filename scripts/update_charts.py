@@ -56,11 +56,13 @@ SERIES = {
 
 # ---------------------------------------------------------------- HTTP
 
-def get(url: str, retries: int = 4, pause: float = 4.0, timeout: float = 60.0) -> str:
+def get(url: str, retries: int = 4, pause: float = 4.0, timeout: float = 60.0,
+        ua: str | None = UA) -> str:
+    """Fetch text. Pass ua=None to send urllib's default User-Agent."""
     last: Exception | None = None
     for i in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            req = urllib.request.Request(url, headers={"User-Agent": ua} if ua else {})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read().decode("utf-8-sig", errors="replace")
         except (urllib.error.URLError, TimeoutError, OSError) as e:
@@ -171,7 +173,9 @@ def fetch_fred(series_id: str, since: dt.date) -> list[tuple[dt.date, float]]:
     for i in range(6):
         url = urls[i % len(urls)]
         try:
-            return parse_fred_csv(get(url, retries=1, pause=1.0, timeout=20.0))
+            # FRED's CDN stalls requests whose User-Agent contains "Mozilla" or our
+            # custom token (checked 2026-12-03); urllib's default UA is served.
+            return parse_fred_csv(get(url, retries=1, pause=1.0, timeout=20.0, ua=None))
         except RuntimeError as e:
             last_err = e
             time.sleep(1.5 * (1 + i // 2))
