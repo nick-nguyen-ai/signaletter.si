@@ -26,12 +26,13 @@ bands:
     label: "Trump 2"
 
 brent:
-  label: Brent crude (spot)
+  label: Brent crude
   unit: USD/bbl
   y_label: USD per barrel
   data: brent
-  source: "FRED DCOILBRENTEU (EIA Europe Brent spot price), daily. Spot assessment, not futures; published with a lag"
-  source_url: "https://fred.stlouisfed.org/series/DCOILBRENTEU"
+  source: "FRED/EIA Brent spot to 1 Dec 2026; ICE Brent futures settlements (Yahoo BZ=F) after"
+  source_url: "https://finance.yahoo.com/quote/BZ=F/"
+  source_note: "Through 1 December 2026 the series is FRED DCOILBRENTEU (EIA Europe Brent spot). From 2 December 2026 it uses Yahoo Finance BZ=F front-month continuous ICE Brent futures daily closes (delayed, unofficial). The updater falls back to FRED if Yahoo fails."
   ranges: true
 
 gold:

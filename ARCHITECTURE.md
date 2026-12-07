@@ -42,7 +42,7 @@ not in any repo) records each routine's share of usage and the number of reader 
 - `qa_markets.py`: QA gate. `--fix` drops failing claims/modules; report-only mode exits 1/2 on unresolved errors (blocks merge).
 - `build_watchlist_json.py`: builds `assets/issues/<date>/watchlist.json` for defaults + every reader pick.
 - `build_asx_list.py`: allowed ticker universe (S&P/ASX 300 via VAS holdings) → `assets/data/asx-tickers.json`.
-- `update_charts.py`: appends settled daily closes to `_data/brent.csv` (FRED `DCOILBRENTEU`) and `_data/gold.csv` (Yahoo `GC=F`); idempotent; used by the daily publish routine.
+- `update_charts.py`: appends settled daily closes to `_data/brent.csv` and `_data/gold.csv`; idempotent; used by the daily publish routine. Gold is Yahoo `GC=F`. Brent is Yahoo `BZ=F` (ICE Brent front-month continuous) after 1 Dec 2026, with history through that date kept as FRED/EIA spot (`DCOILBRENTEU`); FRED is the fallback only if the Yahoo fetch fails.
 - `check_pr_paths.py`: auto-merge path gate (`_posts/**`, `assets/issues/**`, `_data/*.csv` — including chart CSVs). `check_changelog.py`: changelog CI gate.
 - `export_feed.py`: unbranded JSON export for the public data feed.
 - `generate_og.py`, `generate_brand.py`: brand/OG images. Tests in `scripts/tests/`.

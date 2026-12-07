@@ -252,7 +252,7 @@ Series run from **2020-01-01** (no invented values; blank closes where the sourc
 
 | Series | Path | Columns | Source |
 |--------|------|---------|--------|
-| Brent crude (USD/bbl) | `_data/brent.csv` | `date,close` | [FRED DCOILBRENTEU](https://fred.stlouisfed.org/series/DCOILBRENTEU) |
+| Brent crude (USD/bbl) | `_data/brent.csv` | `date,close` | FRED/EIA spot to 1 Dec 2026 ([DCOILBRENTEU](https://fred.stlouisfed.org/series/DCOILBRENTEU)); [Yahoo BZ=F](https://finance.yahoo.com/quote/BZ=F/) ICE Brent futures settlements after |
 | Gold (USD/oz) | `_data/gold.csv` | `date,close` | [Yahoo Finance GC=F](https://finance.yahoo.com/quote/GC=F/) (COMEX); LBMA daily was removed from FRED |
 
 Metadata (labels, units, sources, era markers/bands) is in `_data/charts.yml`.
@@ -267,8 +267,9 @@ Prefer the automated updater (idempotent; safe to re-run):
 python3 scripts/update_charts.py
 ```
 
-That fetches FRED `DCOILBRENTEU` → `_data/brent.csv` and Yahoo `GC=F` → `_data/gold.csv`,
-keeps `date,close` with two-decimal closes, skips missing/`.` values, and omits Yahoo's
+That fetches Yahoo `BZ=F` → `_data/brent.csv` (after the 1 Dec 2026 FRED/EIA spot
+handoff; FRED is fallback only) and Yahoo `GC=F` → `_data/gold.csv`, keeps
+`date,close` with two-decimal closes, skips missing/`.` values, and omits Yahoo's
 in-progress same-day bar until the session is settled.
 
 Manual append (one line each, no header change) is still fine:
