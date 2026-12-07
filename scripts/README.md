@@ -29,9 +29,11 @@ cannot drop), 2 = unparseable. The auto-merge gate runs it report-only and block
 
 # Long-run chart CSVs (Brent + Gold)
 
-Updates `_data/brent.csv` (FRED `DCOILBRENTEU`) and `_data/gold.csv` (Yahoo `GC=F`)
-with new settled daily closes. Idempotent; skips missing/`.` values and Yahoo's
-in-progress same-day bar until the COMEX session close (~17:00 America/New_York).
+Updates `_data/brent.csv` and `_data/gold.csv` with new settled daily closes.
+Gold is Yahoo `GC=F`. Brent is Yahoo `BZ=F` (appended after the 1 Dec 2026
+FRED/EIA spot handoff); FRED `DCOILBRENTEU` is used only if Yahoo fails.
+Idempotent; skips missing/`.` values and Yahoo's in-progress same-day bar until
+the futures session close (~17:00 America/New_York).
 
 ```bash
 # Daily publish routine (after session closes; safe to re-run):

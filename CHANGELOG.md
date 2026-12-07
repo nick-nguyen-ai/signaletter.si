@@ -9,6 +9,9 @@ Entry shape: what changed and why, key files, PR link.
 
 ## [Unreleased]
 
+### Changed (2026-12-08) — Brent chart uses futures settlements after 1 Dec
+- Long-run oil chart was stuck on lagged FRED/EIA spot (`DCOILBRENTEU`). `update_charts.py` now refreshes `_data/brent.csv` from Yahoo `BZ=F` settled daily closes (same UA / settled-bar handling as gold `GC=F`), keeps history through 1 Dec 2026 as FRED/EIA spot, and falls back to FRED only if Yahoo fails (logs which source was used). Source label in `_data/charts.yml` updated. Backfilled Brent through the latest settled futures session. Files: `scripts/update_charts.py`, `scripts/tests/test_update_charts.py`, `_data/brent.csv`, `_data/charts.yml`, `ARCHITECTURE.md`, `scripts/README.md`, `README.md`.
+
 ### Fixed (2026-12-03) — Brent chart stuck since 24 Nov
 - FRED's CDN stalls requests whose User-Agent contains "Mozilla" or the custom `signaletter.si-charts` token, so every daily Brent refresh timed out and `_data/brent.csv` stopped at 24 Nov. `fetch_fred` now sends urllib's default User-Agent (gold/Yahoo unchanged). Backfilled Brent through 1 Dec. Files: `scripts/update_charts.py`, `_data/brent.csv`.
 

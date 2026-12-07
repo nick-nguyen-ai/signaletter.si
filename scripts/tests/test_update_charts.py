@@ -6,8 +6,6 @@ Run: python3 scripts/tests/test_update_charts.py
 from __future__ import annotations
 
 import datetime as dt
-import json
-import os
 import sys
 import tempfile
 from pathlib import Path
@@ -190,6 +188,91 @@ def test_update_series_dry_run_does_not_write():
         assert path.read_text() == before
 
 
+def test_fetch_brent_yahoo_primary_skips_spot_era():
+    """BZ=F bars on/before the FRED handoff must not rewrite spot history."""
+    orig_y, orig_f = uc.fetch_yahoo, uc.fetch_fred
+
+    def fake_yahoo(symbol, since, **kwargs):
+        assert symbol == "BZ=F"
+        return [
+            (dt.date(2026, 11, 30), 95.66),  # before handoff — drop
+            (dt.date(2026, 12, 1), 94.79),   # handoff day — drop
+            (dt.date(2026, 12, 2), 95.33),
+            (dt.date(2026, 12, 4), 91.63),
+        ]
+
+    def boom_fred(*_a, **_k):
+        raise AssertionError("FRED must not be called when Yahoo succeeds")
+
+    uc.fetch_yahoo = fake_yahoo  # type: ignore[assignment]
+    uc.fetch_fred = boom_fred  # type: ignore[assignment]
+    try:
+        rows, source = uc.fetch_brent(dt.date(2026, 12, 1))
+        assert source == "Yahoo Finance BZ=F"
+        assert rows == [
+            (dt.date(2026, 12, 2), 95.33),
+            (dt.date(2026, 12, 4), 91.63),
+        ]
+    finally:
+        uc.fetch_yahoo, uc.fetch_fred = orig_y, orig_f
+
+
+def test_fetch_brent_falls_back_to_fred_when_yahoo_fails():
+    orig_y, orig_f = uc.fetch_yahoo, uc.fetch_fred
+
+    def boom_yahoo(*_a, **_k):
+        raise RuntimeError("fetch failed yahoo BZ=F: timed out")
+
+    def fake_fred(series_id, since):
+        assert series_id == "DCOILBRENTEU"
+        return [
+            (dt.date(2026, 11, 30), 99.13),  # at/before handoff — drop
+            (dt.date(2026, 12, 1), 98.28),
+            (dt.date(2026, 12, 2), 97.50),   # after handoff — keep
+        ]
+
+    uc.fetch_yahoo = boom_yahoo  # type: ignore[assignment]
+    uc.fetch_fred = fake_fred  # type: ignore[assignment]
+    try:
+        rows, source = uc.fetch_brent(dt.date(2026, 12, 1))
+        assert source == "FRED DCOILBRENTEU"
+        assert rows == [(dt.date(2026, 12, 2), 97.50)]
+    finally:
+        uc.fetch_yahoo, uc.fetch_fred = orig_y, orig_f
+
+
+def test_update_brent_preserves_spot_history_and_logs_yahoo_source():
+    with tempfile.TemporaryDirectory() as td:
+        data_dir = Path(td)
+        path = data_dir / "brent.csv"
+        # Spot-era tip at the handoff date.
+        uc.write_chart_csv(
+            path,
+            [("2026-11-30", "99.13"), ("2026-12-01", "98.28")],
+        )
+        orig = uc.fetch_brent
+
+        def fake_brent(since, now=None):
+            assert since == dt.date(2026, 12, 1)
+            return [
+                (dt.date(2026, 12, 2), 95.33),
+                (dt.date(2026, 12, 4), 91.63),
+            ], "Yahoo Finance BZ=F"
+
+        uc.fetch_brent = fake_brent  # type: ignore[assignment]
+        try:
+            r = uc.update_series("brent", data_dir)
+        finally:
+            uc.fetch_brent = orig  # type: ignore[assignment]
+        assert r["changed"] is True and r["source"] == "Yahoo Finance BZ=F"
+        assert r["latest"] == "2026-12-04" and r["latest_close"] == "91.63"
+        body = path.read_text().splitlines()
+        assert body[1] == "2026-11-30,99.13"
+        assert body[2] == "2026-12-01,98.28"
+        assert body[-2] == "2026-12-02,95.33"
+        assert body[-1] == "2026-12-04,91.63"
+
+
 def test_cli_bad_data_dir():
     code = uc.main(["--data-dir", "/no/such/dir/charts", "--series", "brent"])
     assert code == 2
@@ -198,20 +281,19 @@ def test_cli_bad_data_dir():
 def test_cli_network_error_is_exit_1(monkeypatch=None):
     with tempfile.TemporaryDirectory() as td:
         data_dir = Path(td)
-        uc.write_chart_csv(data_dir / "brent.csv", [("2026-10-14", "126.55")])
+        uc.write_chart_csv(data_dir / "brent.csv", [("2026-12-01", "98.28")])
 
         def boom(*_a, **_k):
             raise RuntimeError("fetch failed https://example: timed out")
 
-        # Patch fetch_fred used inside update_series when no fetcher injected —
-        # drive via main by patching the module function.
-        orig = uc.fetch_fred
-        uc.fetch_fred = boom  # type: ignore[assignment]
+        # Brent primary path goes through fetch_brent (Yahoo then FRED).
+        orig = uc.fetch_brent
+        uc.fetch_brent = boom  # type: ignore[assignment]
         try:
             code = uc.main(["--data-dir", str(data_dir), "--series", "brent"])
             assert code == 1
         finally:
-            uc.fetch_fred = orig  # type: ignore[assignment]
+            uc.fetch_brent = orig  # type: ignore[assignment]
 
 
 if __name__ == "__main__":

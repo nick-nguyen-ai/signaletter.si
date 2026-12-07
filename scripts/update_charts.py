@@ -2,7 +2,10 @@
 """Update long-run chart CSVs used by Markets pages (_data/brent.csv, _data/gold.csv).
 
 Sources (see _data/charts.yml):
-  brent — FRED DCOILBRENTEU (EIA Europe Brent spot), daily
+  brent — Yahoo Finance BZ=F (ICE Brent front-month continuous) settled daily close;
+          FRED DCOILBRENTEU (EIA Europe Brent spot) only as fallback if Yahoo fails.
+          History through 2026-12-01 remains the FRED/EIA spot series; futures
+          closes are appended after that date only.
   gold  — Yahoo Finance GC=F (COMEX gold futures), settled daily close
 
 Idempotent: re-running with no new settled observations exits 0 and leaves files
@@ -35,21 +38,28 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) signaletter.si-charts/1.0"
 NY = ZoneInfo("America/New_York")
 UTC = dt.timezone.utc
 
-# COMEX electronic gold session wraps ~17:00 America/New_York on weekdays.
-GOLD_SESSION_CLOSE = (17, 0)
+# COMEX / ICE electronic futures session wraps ~17:00 America/New_York on weekdays.
+FUTURES_SESSION_CLOSE = (17, 0)
+# Last date kept as FRED/EIA Europe Brent spot; Yahoo BZ=F appends after this.
+BRENT_SPOT_THROUGH = dt.date(2026, 12, 1)
 
 SERIES = {
     "brent": {
         "path": "brent.csv",
-        "fred_id": "DCOILBRENTEU",
-        "source": "FRED DCOILBRENTEU",
+        "yahoo_symbol": "BZ=F",
+        "fred_id": "DCOILBRENTEU",  # fallback only
+        "source": "Yahoo Finance BZ=F",
+        "fallback_source": "FRED DCOILBRENTEU",
+        "tz": NY,
+        "session_close": FUTURES_SESSION_CLOSE,
+        "append_after": BRENT_SPOT_THROUGH,
     },
     "gold": {
         "path": "gold.csv",
         "yahoo_symbol": "GC=F",
         "source": "Yahoo Finance GC=F",
         "tz": NY,
-        "session_close": GOLD_SESSION_CLOSE,
+        "session_close": FUTURES_SESSION_CLOSE,
     },
 }
 
@@ -138,7 +148,7 @@ def merge_rows(
     return merged, changes
 
 
-# ---------------------------------------------------------------- FRED (Brent)
+# ---------------------------------------------------------------- FRED (Brent fallback)
 
 def parse_fred_csv(text: str) -> list[tuple[dt.date, float]]:
     """Parse FRED graph CSV; drop missing / null / '.' observations."""
@@ -182,11 +192,11 @@ def fetch_fred(series_id: str, since: dt.date) -> list[tuple[dt.date, float]]:
     raise RuntimeError(str(last_err) if last_err else f"fetch failed FRED {series_id}")
 
 
-# ---------------------------------------------------------------- Yahoo (Gold)
+# ---------------------------------------------------------------- Yahoo (Gold + Brent primary)
 
 def yahoo_settled_through(
     now: dt.datetime,
-    session_close: tuple[int, int] = GOLD_SESSION_CLOSE,
+    session_close: tuple[int, int] = FUTURES_SESSION_CLOSE,
 ) -> dt.date:
     """Latest local session date whose daily bar is treated as settled."""
     local = now if now.tzinfo is not None else now.replace(tzinfo=UTC)
@@ -202,7 +212,7 @@ def parse_yahoo_chart(
     payload: dict,
     *,
     now: dt.datetime | None = None,
-    session_close: tuple[int, int] = GOLD_SESSION_CLOSE,
+    session_close: tuple[int, int] = FUTURES_SESSION_CLOSE,
     tz: ZoneInfo = NY,
 ) -> list[tuple[dt.date, float]]:
     """Extract settled daily closes from a Yahoo chart API payload.
@@ -243,7 +253,7 @@ def fetch_yahoo(
     since: dt.date,
     *,
     now: dt.datetime | None = None,
-    session_close: tuple[int, int] = GOLD_SESSION_CLOSE,
+    session_close: tuple[int, int] = FUTURES_SESSION_CLOSE,
     tz: ZoneInfo = NY,
 ) -> list[tuple[dt.date, float]]:
     time.sleep(2)  # polite: bursts trigger HTTP 429
@@ -254,8 +264,35 @@ def fetch_yahoo(
         f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}"
         f"?period1={period1}&period2={period2}&interval=1d&includePrePost=false"
     )
+    # Same UA as gold: custom signaletter charts token (Yahoo accepts it; FRED does not).
     payload = json.loads(get(url, retries=4, pause=8))
     return parse_yahoo_chart(payload, now=now, session_close=session_close, tz=tz)
+
+
+def fetch_brent(since: dt.date, *, now: dt.datetime | None = None) -> tuple[list[tuple[dt.date, float]], str]:
+    """Primary: Yahoo BZ=F after the spot handoff. Fallback: FRED DCOILBRENTEU."""
+    cfg = SERIES["brent"]
+    append_after: dt.date = cfg["append_after"]
+    try:
+        rows = fetch_yahoo(
+            cfg["yahoo_symbol"],
+            since,
+            now=now,
+            session_close=cfg.get("session_close", FUTURES_SESSION_CLOSE),
+            tz=cfg.get("tz", NY),
+        )
+        # Never rewrite the FRED/EIA spot history with futures prints.
+        rows = [(d, v) for d, v in rows if d > append_after]
+        return rows, cfg["source"]
+    except RuntimeError as yahoo_err:
+        print(f"warning: brent Yahoo BZ=F failed ({yahoo_err}); falling back to FRED", file=sys.stderr)
+        rows = fetch_fred(cfg["fred_id"], since)
+        # Fallback may still publish lagged spot; only append past the handoff /
+        # existing tip so we do not rewrite futures rows or pre-handoff history
+        # with a different series mid-stream when the file is already past spot.
+        cutoff = max(append_after, since)
+        rows = [(d, v) for d, v in rows if d > cutoff]
+        return rows, cfg["fallback_source"]
 
 
 # ---------------------------------------------------------------- update one series
@@ -272,19 +309,24 @@ def update_series(
     path = data_dir / cfg["path"]
     existing = read_chart_csv(path)
     since = last_date(existing) or dt.date(2020, 1, 1)
+    used_source = cfg["source"]
 
     if fetcher is not None:
         incoming = fetcher(since)
-    elif "fred_id" in cfg:
-        incoming = fetch_fred(cfg["fred_id"], since)
-    else:
+    elif name == "brent":
+        incoming, used_source = fetch_brent(since, now=now)
+    elif "yahoo_symbol" in cfg:
         incoming = fetch_yahoo(
             cfg["yahoo_symbol"],
             since,
             now=now,
-            session_close=cfg.get("session_close", GOLD_SESSION_CLOSE),
+            session_close=cfg.get("session_close", FUTURES_SESSION_CLOSE),
             tz=cfg.get("tz", NY),
         )
+    elif "fred_id" in cfg:
+        incoming = fetch_fred(cfg["fred_id"], since)
+    else:
+        raise RuntimeError(f"no fetcher configured for series {name}")
 
     # Only keep observations on/after the file start; ignore ancient overlap noise.
     start_keep = dt.date.fromisoformat(existing[0][0]) if existing else dt.date(2020, 1, 1)
@@ -302,7 +344,7 @@ def update_series(
             "changes": 0,
             "latest": latest,
             "latest_close": latest_close,
-            "source": cfg["source"],
+            "source": used_source,
         }
 
     if not dry_run:
@@ -315,7 +357,7 @@ def update_series(
         "changes": changes,
         "latest": latest,
         "latest_close": latest_close,
-        "source": cfg["source"],
+        "source": used_source,
     }
 
 
