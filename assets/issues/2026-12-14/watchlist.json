@@ -1474,14 +1474,14 @@
        "label": "ASX announcements: CSL",
        "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/CSL/announcements",
        "claim_type": "official_statement",
-       "date": "read 14 Dec 2026, 4:50pm AEDT",
+       "date": "read 14 Dec 2026, about 4:30pm AEDT",
        "perspective": "company filings (primary)"
       },
       {
        "label": "ASX data: S&P/ASX 200 (XJO) and sector headers",
        "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/XJO/header",
        "claim_type": "measurement",
-       "date": "read 14 Dec 2026, 4:45pm AEDT",
+       "date": "read 14 Dec 2026, about 4:30pm AEDT",
        "perspective": "exchange data (primary)"
       }
      ],
@@ -1537,7 +1537,7 @@
        "label": "ASX announcements: FLT",
        "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/FLT/announcements",
        "claim_type": "official_statement",
-       "date": "read 14 Dec 2026, 4:50pm AEDT",
+       "date": "read 14 Dec 2026, about 4:30pm AEDT",
        "perspective": "company filings (primary)"
       },
       {
@@ -1628,7 +1628,7 @@
        "label": "ASX announcements: IEL",
        "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/IEL/announcements",
        "claim_type": "official_statement",
-       "date": "read 14 Dec 2026, 4:50pm AEDT",
+       "date": "read 14 Dec 2026, about 4:30pm AEDT",
        "perspective": "company filings (primary)"
       }
      ],
@@ -2296,7 +2296,7 @@
        "label": "ASX announcements: ZIP",
        "url": "https://asx.api.markitdigital.com/asx-research/1.0/companies/ZIP/announcements",
        "claim_type": "official_statement",
-       "date": "read 14 Dec 2026, 4:50pm AEDT",
+       "date": "read 14 Dec 2026, about 4:30pm AEDT",
        "perspective": "company filings (primary)"
       },
       {
